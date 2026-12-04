@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomePod Tune: Room Correction EQ for HomePod on Mac</title>
+<meta name="description" content="Free macOS app that measures your room with a mic while you listen and auto-EQs your HomePods or AirPlay speakers. No test tones. Open source.">
+<link rel="canonical" href="https://hanm8.github.io/HomePodTune/">
+<meta name="theme-color" content="#2f6fe4">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HomePod Tune">
+<meta property="og:title" content="HomePod Tune: automatic room correction EQ for HomePod on Mac">
+<meta property="og:description" content="Measures your room while you listen and equalizes your HomePods live. Free and open source for macOS.">
+<meta property="og:url" content="https://hanm8.github.io/HomePodTune/">
+<meta property="og:image" content="https://hanm8.github.io/HomePodTune/screenshot.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="934">
+<meta property="og:image:alt" content="HomePod Tune showing the measured room response, target curve and correction">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HomePod Tune: automatic room correction EQ for HomePod on Mac">
+<meta name="twitter:description" content="Measures your room while you listen and equalizes your HomePods live. Free and open source for macOS.">
+<meta name="twitter:image" content="https://hanm8.github.io/HomePodTune/screenshot.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "HomePod Tune",
+  "description": "Automatic room correction EQ for HomePod and AirPlay speakers on macOS. Measures the room with a microphone during normal listening and equalizes the output in real time.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "macOS 14.2 or later",
+  "url": "https://hanm8.github.io/HomePodTune/",
+  "downloadUrl": "https://github.com/hanm8/HomePodTune",
+  "softwareHelp": "https://github.com/hanm8/HomePodTune#readme",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "screenshot": "https://hanm8.github.io/HomePodTune/screenshot.png",
+  "author": { "@type": "Person", "name": "Han Ma", "url": "https://github.com/hanm8" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Does HomePod Tune need test tones or a calibration sweep?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. It compares what the Mac played with what the microphone heard, so whatever you are listening to is the measurement signal." } },
+    { "@type": "Question", "name": "Does it work with a single HomePod, HomePod mini or other AirPlay speakers?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It works with whatever AirPlay device is the Mac's sound output. It has been tested with a stereo pair of HomePods." } },
+    { "@type": "Question", "name": "Why not just use HomePod's built-in room sensing?",
+      "acceptedAnswer": { "@type": "Answer", "text": "HomePod adapts to nearby walls from its own position. HomePod Tune measures at your listening position, which is where room modes (boomy bass notes) matter." } },
+    { "@type": "Question", "name": "Does it add delay to video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Room correction adds none. Optional voice focus adds 76 ms only while it is focusing speech." } },
+    { "@type": "Question", "name": "Is my audio recorded?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. Audio is analysed in memory and never written to disk or sent over the network." } }
+  ]
+}
+</script>
+<style>
+  :root { --bg: #fbfbfd; --fg: #1d1d1f; --muted: #6e6e73; --card: #fff; --line: #e5e5ea; --accent: #2f6fe4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111113; --fg: #f5f5f7; --muted: #a1a1a6; --card: #1c1c1e; --line: #2c2c2e; --accent: #5b8ff0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 920px; margin: 0 auto; padding: 56px 24px 72px; }
+  h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 16px; }
+  h2 { font-size: 26px; letter-spacing: -0.01em; margin: 56px 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 20px; color: var(--muted); max-width: 720px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 40px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--card); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.12); }
+  figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card p { color: var(--muted); font-size: 15px; margin: 0; }
+  ol { padding-left: 22px; } li { margin-bottom: 8px; }
+  pre { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 14px; }
+  details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 64px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>HomePod Tune: automatic room correction for HomePod on your Mac</h1>
+    <p class="lede">A free, open-source macOS app that listens through a microphone while you play music, movies or YouTube, and continuously equalizes your HomePods (or any AirPlay speaker) to your room. No test tones, no calibration sweeps.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/hanm8/HomePodTune">Get it on GitHub</a>
+      <a class="btn" href="https://github.com/hanm8/HomePodTune#installation">Build instructions</a>
+    </div>
+  </header>
+
+  <figure>
+    <img src="screenshot.png" width="1440" height="934" alt="HomePod Tune window showing the measured room response, the target curve and the correction applied across 32 bands from 40 Hz to 8 kHz">
+    <figcaption>Orange: your room. Green: after correction, as measured. Dashed: the target. Blue bars: the correction applied.</figcaption>
+  </figure>
+
+  <section>
+    <h2>Why your HomePods sound boomy and how this fixes it</h2>
+    <p>Most rooms add several dB of excess bass at a few frequencies (room modes), and which notes boom depends on where you sit. HomePod Tune measures the sound at your listening position, compares it with a target curve that listeners prefer, and cuts the peaks with a precise equalizer. It keeps measuring, so the correction stays right when you move furniture or change the volume.</p>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Live room EQ</h3><p>Uses whatever is playing as the measurement signal. The music cancels out because the app measures a transfer function.</p></div>
+      <div class="card"><h3>Precise in the bass</h3><p>1/6-octave resolution up to 250 Hz, where room modes are narrow. Cuts peaks by up to 12 dB and boosts only gently.</p></div>
+      <div class="card"><h3>Warm, Neutral, Bright</h3><p>A bass-shelf target with a gentle treble roll-off instead of a flat line, with three presets.</p></div>
+      <div class="card"><h3>Content-aware tone</h3><p>Detects speech, singing and rhythm-led music on-device, and adjusts the tone automatically.</p></div>
+      <div class="card"><h3>AI voice focus</h3><p>Apple's on-device voice-isolation model lowers background music and effects under dialogue.</p></div>
+      <div class="card"><h3>Private and low latency</h3><p>Everything runs locally in real time. The EQ adds no delay, and nothing is recorded.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get started</h2>
+    <ol>
+      <li>Requires macOS 14.2 or later and HomePods (or another AirPlay speaker) as the Mac's sound output.</li>
+      <li>Build and open the app:</li>
+    </ol>
+<pre><code>git clone https://github.com/hanm8/HomePodTune.git
+cd HomePodTune
+./Scripts/build-app.sh
+open dist/HomePodTune.app</code></pre>
+    <ol start="3">
+      <li>Allow Microphone and System Audio Recording access, choose your microphone, put it where you sit, and play something.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Does it need test tones or a calibration sweep?</summary><p>No. It compares what the Mac played with what the microphone heard, so whatever you are listening to is the measurement signal.</p></details>
+    <details><summary>Does it work with a single HomePod, HomePod mini or other AirPlay speakers?</summary><p>It works with whatever AirPlay device is the Mac's sound output. It has been tested with a stereo pair of HomePods.</p></details>
+    <details><summary>Why not just use HomePod's built-in room sensing?</summary><p>HomePod adapts to nearby walls from its own position. HomePod Tune measures at your listening position, which is where room modes (boomy bass notes) matter.</p></details>
+    <details><summary>Does it add delay to video?</summary><p>Room correction adds none. Optional voice focus adds 76 ms only while it is focusing speech.</p></details>
+    <details><summary>Is my audio recorded?</summary><p>No. Audio is analysed in memory and never written to disk or sent over the network.</p></details>
+  </section>
+
+  <footer>
+    <p>HomePod Tune is open source under the <a href="https://github.com/hanm8/HomePodTune/blob/main/LICENSE">MIT License</a>.</p>
+    <p>HomePod Tune is an independent project, not affiliated with, endorsed by, or sponsored by Apple Inc. HomePod, AirPlay and macOS are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  </footer>
+</main>
+</body>
+</html>
