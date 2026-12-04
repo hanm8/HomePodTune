@@ -1,15 +1,22 @@
 # HomePod Tune: automatic room correction EQ for HomePod on macOS
 
+[![Test](https://github.com/hanm8/HomePodTune/actions/workflows/test.yml/badge.svg)](https://github.com/hanm8/HomePodTune/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Platform: macOS 14.2+](https://img.shields.io/badge/platform-macOS%2014.2%2B-lightgrey.svg)
+![Swift 5.9+](https://img.shields.io/badge/Swift-5.9%2B-orange.svg)
+
 **HomePod Tune** is a free, open-source macOS app that measures your room through a microphone while you listen, and continuously equalizes the sound your Mac sends to a pair of HomePods (or any AirPlay speaker). It needs no test tones and no calibration sweeps: it works on whatever is playing, whether that's music, movies, YouTube, podcasts, or games.
 
 It also recognises what is playing (speech, singing, rhythm-led music, other music) and adjusts the tone to suit. For talk it can use Apple's on-device voice-isolation model to turn the background down under dialogue.
+
+Website: **[hanm8.github.io/HomePodTune](https://hanm8.github.io/HomePodTune/)**
 
 ![HomePod Tune window showing the measured room response, the target curve and the correction applied across 32 bands from 40 Hz to 8 kHz](docs/screenshot.png)
 
 ## Features
 
 - **Automatic room EQ, live.** Compares what the Mac played with what the microphone heard and corrects the difference. Because it measures a transfer function, the music cancels out of the measurement, so normal listening is the test signal.
-- **Built for room bass problems.** Resolution is 1/6 octave below 250 Hz, where room modes are narrow, and 1/3 octave above with broad smoothing. Peaks are cut by up to 12 dB. Dips are boosted by at most 2–4 dB, because a dip from a cancellation can't be filled.
+- **Built for room bass problems.** Resolution is 1/6 octave up to 250 Hz, where room modes are narrow, and 1/3 octave above with broad smoothing. Peaks are cut by up to 12 dB. Dips are boosted by at most 2–4 dB, because a dip from a cancellation can't be filled.
 - **Target curves people actually like.** The target has a bass shelf with a gentle treble roll-off instead of a flat line, following listener-preference research. *Warm*, *Neutral* and *Bright* presets.
 - **Content-aware tone.** Apple's Sound Analysis classifier detects speech, singing, drum- and bass-led music, and individual instruments. *Auto* switches the tone automatically: clearer dialogue for talk, a little vocal presence for songs, a little low-end weight for rhythm-led music.
 - **Voice focus (optional).** Uses Apple's `AUSoundIsolation` neural voice-isolation model to lower background music and effects by about 8 dB while someone is speaking, with voices kept at their original level.
